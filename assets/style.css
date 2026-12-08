@@ -1,0 +1,811 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f3f5f9; color: #1f2937; font-size: 14px; }
+a { color: #1d4ed8; text-decoration: none; }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 24px; background: #0f3d5e; color: #fff; padding: 0 24px; height: 56px; box-shadow: 0 4px 14px rgba(15, 23, 42, .16); }
+.topbar .brand { font-weight: 700; font-size: 18px; }
+.topbar nav { display: flex; gap: 4px; flex: 1; }
+.topbar nav a { color: #cfe3f1; padding: 8px 14px; border-radius: 6px; }
+.topbar nav a.active, .topbar nav a:hover { background: #1a5a86; color: #fff; }
+.topbar .user, .topbar .user a { color: #cfe3f1; }
+main { max-width: 1240px; margin: 24px auto; padding: 0 20px; }
+footer { text-align: center; color: #8a94a6; font-size: 12px; padding: 20px; }
+h1 { font-size: 24px; margin: 0 0 16px; }
+h2 { font-size: 16px; margin: 0 0 12px; }
+.muted { color: #6b7280; }
+.title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.card { background: #fff; border-radius: 10px; padding: 18px; border-left: 5px solid #1d4ed8; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.card span { display: block; color: #6b7280; font-size: 13px; }
+.card strong { font-size: 26px; }
+.card.green { border-color: #059669; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.panel { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 18px; }
+table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.06); margin-bottom: 16px; }
+th, td { padding: 9px 10px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: middle; }
+th { background: #eef2f7; font-size: 12px; text-transform: uppercase; color: #475569; }
+.panel table { box-shadow: none; }
+.num { text-align: right; white-space: nowrap; }
+.red { color: #b91c1c; }
+tr.total td { font-weight: 700; background: #f8fafc; }
+.btn { display: inline-block; padding: 8px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: #1f2937; cursor: pointer; font-size: 14px; }
+.btn.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.btn.success { background: #059669; border-color: #059669; color: #fff; }
+.btn.danger { background: #fff; border-color: #fca5a5; color: #b91c1c; }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+.btn.full { width: 100%; }
+.actions { white-space: nowrap; }
+.actions form { display: inline; }
+input, select { padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; font-family: inherit; }
+input.short { width: 100px; } input.tiny { width: 64px; }
+.form label { display: block; flex: 1; font-weight: 600; margin-bottom: 12px; }
+.form label input, .form label select { display: block; width: 100%; margin-top: 4px; font-weight: normal; }
+.form .row { display: flex; gap: 16px; }
+.inline-form { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.inline-form label { display: flex; gap: 6px; align-items: center; }
+.search { display: flex; gap: 8px; margin-bottom: 14px; } .search input { flex: 1; max-width: 420px; }
+.alert { padding: 11px 14px; border-radius: 6px; margin-bottom: 16px; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.alert.error { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+.alert.warning { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 12px; font-weight: 600; vertical-align: middle; }
+.badge.active, .badge.finalized { background: #dcfce7; color: #166534; }
+.badge.paid, .badge.sent { background: #ccfbf1; color: #115e59; }
+.badge.failed { background: #fee2e2; color: #991b1b; }
+.badge.skipped, .badge.pending, .badge.sending { background: #fef3c7; color: #92400e; }
+.badge.inactive { background: #e5e7eb; color: #4b5563; }
+.badge.draft { background: #fef3c7; color: #92400e; }
+.buttons { display: flex; gap: 10px; }
+.login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg, #0f3d5e, #1d4ed8); }
+.login-box { background: #fff; padding: 32px; border-radius: 12px; width: 360px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.login-box h1 { margin-bottom: 4px; } .login-box label { display: block; font-weight: 600; margin-bottom: 14px; }
+.login-box input { display: block; width: 100%; margin-top: 4px; }
+.payslip-page { background: #e5e7eb; }
+.payslip-tools { max-width: 780px; margin: 20px auto 0; display: flex; justify-content: space-between; }
+.payslip { max-width: 780px; margin: 14px auto 30px; background: #fff; padding: 30px; border-radius: 8px; }
+.payslip-head { display: flex; justify-content: space-between; border-bottom: 3px solid #0f3d5e; padding-bottom: 10px; margin-bottom: 16px; }
+.payslip-head h2 { margin: 0; font-size: 20px; } .payslip-head p { margin: 2px 0 0; letter-spacing: 2px; color: #6b7280; }
+.payslip .right { text-align: right; }
+.payslip table { box-shadow: none; border: 1px solid #e5e7eb; }
+.payslip table.info th { width: 18%; }
+.netpay { background: #0f3d5e; color: #fff; font-size: 22px; font-weight: 700; text-align: right; padding: 14px 18px; border-radius: 6px; }
+.signs { display: flex; justify-content: space-between; margin-top: 50px; }
+.signs div { width: 40%; border-top: 1px solid #1f2937; text-align: center; padding-top: 6px; color: #6b7280; }
+@media print {
+  .no-print, .topbar, footer { display: none !important; }
+  body, .payslip-page { background: #fff; }
+  main { margin: 0; max-width: none; }
+  .payslip { margin: 0; padding: 0; }
+}
+@media (max-width: 800px) { .cards, .grid2 { grid-template-columns: 1fr; } .form .row { flex-direction: column; gap: 0; } }
+html[data-theme="dark"] body {
+  background: #111827;
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .topbar {
+  background: #030712;
+}
+
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] table {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] th {
+  background: #374151;
+  color: #e5e7eb;
+}
+
+html[data-theme="dark"] td {
+  border-color: #374151;
+}
+
+html[data-theme="dark"] tr.total td {
+  background: #374151;
+}
+
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .card span {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .btn:not(.primary):not(.success):not(.danger) {
+  background: #1f2937;
+  color: #f9fafb;
+  border-color: #4b5563;
+}
+
+.theme-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #cfe3f1;
+  font-size: 12px;
+}
+
+.theme-picker select {
+  min-width: 90px;
+  padding: 5px 28px 5px 8px;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  border-color: rgba(255,255,255,.35);
+}
+
+.theme-picker select option {
+  background: #fff;
+  color: #1f2937;
+}
+
+html[data-theme="ocean"] body {
+  background: #eef7ff;
+  color: #172033;
+}
+
+html[data-theme="ocean"] .topbar {
+  background: #075985;
+}
+
+html[data-theme="ocean"] .topbar nav a.active,
+html[data-theme="ocean"] .topbar nav a:hover {
+  background: #0369a1;
+}
+
+html[data-theme="ocean"] .card {
+  border-left-color: #0284c7;
+}
+
+html[data-theme="ocean"] .btn.primary,
+html[data-theme="ocean"] .netpay,
+html[data-theme="ocean"] .payslip-head {
+  border-color: #0284c7;
+}
+
+html[data-theme="ocean"] .btn.primary,
+html[data-theme="ocean"] .netpay {
+  background: #0284c7;
+}
+
+html[data-theme="forest"] body {
+  background: #f2f7f3;
+  color: #1f2d24;
+}
+
+html[data-theme="forest"] .topbar {
+  background: #166534;
+}
+
+html[data-theme="forest"] .topbar nav a.active,
+html[data-theme="forest"] .topbar nav a:hover {
+  background: #15803d;
+}
+
+html[data-theme="forest"] .card {
+  border-left-color: #16a34a;
+}
+
+html[data-theme="forest"] .btn.primary,
+html[data-theme="forest"] .netpay {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+html[data-theme="forest"] .payslip-head {
+  border-bottom-color: #166534;
+}
+
+html[data-theme="royal"] body {
+  background: #f7f3ff;
+  color: #28213a;
+}
+
+html[data-theme="royal"] .topbar {
+  background: #4c1d95;
+}
+
+html[data-theme="royal"] .topbar nav a.active,
+html[data-theme="royal"] .topbar nav a:hover {
+  background: #6d28d9;
+}
+
+html[data-theme="royal"] .card {
+  border-left-color: #7c3aed;
+}
+
+html[data-theme="royal"] .btn.primary,
+html[data-theme="royal"] .netpay {
+  background: #7c3aed;
+  border-color: #7c3aed;
+}
+
+html[data-theme="royal"] .payslip-head {
+  border-bottom-color: #4c1d95;
+}
+
+html[data-theme="ink"] body {
+  background: #0b1220;
+  color: #e6f4f1;
+}
+
+html[data-theme="ink"] .topbar {
+  background: #070d19;
+  border-bottom: 1px solid #26384b;
+}
+
+html[data-theme="ink"] .topbar nav a {
+  color: #c4d9d7;
+}
+
+html[data-theme="ink"] .topbar nav a.active,
+html[data-theme="ink"] .topbar nav a:hover {
+  background: #f04488;
+  color: #fff;
+}
+
+html[data-theme="ink"] .topbar .user,
+html[data-theme="ink"] .topbar .user a,
+html[data-theme="ink"] .theme-picker {
+  color: #a7f3e5;
+}
+
+html[data-theme="ink"] .panel,
+html[data-theme="ink"] .card,
+html[data-theme="ink"] table {
+  background: #111c2c;
+  color: #e6f4f1;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .24);
+}
+
+html[data-theme="ink"] .card {
+  border-left-color: #5eead4;
+}
+
+html[data-theme="ink"] .card.green {
+  border-left-color: #f04488;
+}
+
+html[data-theme="ink"] .card span,
+html[data-theme="ink"] .muted {
+  color: #a8c1c0;
+}
+
+html[data-theme="ink"] th {
+  background: #1b2b40;
+  color: #a7f3e5;
+}
+
+html[data-theme="ink"] td {
+  border-color: #29394c;
+}
+
+html[data-theme="ink"] tr.total td {
+  background: #19273a;
+}
+
+html[data-theme="ink"] a {
+  color: #5eead4;
+}
+
+html[data-theme="ink"] .btn {
+  background: #162438;
+  border-color: #3a526a;
+  color: #e6f4f1;
+}
+
+html[data-theme="ink"] .btn.primary {
+  background: #f04488;
+  border-color: #f04488;
+  color: #fff;
+}
+
+html[data-theme="ink"] .btn.success {
+  background: #2dd4bf;
+  border-color: #2dd4bf;
+  color: #09201f;
+}
+
+html[data-theme="ink"] .btn.danger {
+  background: #351b2a;
+  border-color: #a83b68;
+  color: #ff9fbe;
+}
+
+html[data-theme="ink"] input,
+html[data-theme="ink"] select {
+  background: #111c2c;
+  border-color: #3a526a;
+  color: #e6f4f1;
+}
+
+html[data-theme="ink"] .theme-picker select {
+  background: #111c2c;
+  color: #e6f4f1;
+}
+
+html[data-theme="ink"] .theme-picker select option {
+  background: #111c2c;
+  color: #e6f4f1;
+}
+
+html[data-theme="ink"] .badge.active,
+html[data-theme="ink"] .badge.finalized {
+  background: #123d3a;
+  color: #7ef0dc;
+}
+
+html[data-theme="ink"] .badge.draft {
+  background: #44243b;
+  color: #ff9fbe;
+}
+
+html[data-theme="ink"] .badge.inactive {
+  background: #273448;
+  color: #c4d0df;
+}
+
+html[data-theme="ink"] .payslip-page {
+  background: #0b1220;
+}
+
+html[data-theme="ink"] .payslip {
+  background: #111c2c;
+  color: #e6f4f1;
+}
+
+html[data-theme="ink"] .payslip table.info th,
+html[data-theme="ink"] .payslip table {
+  border-color: #29394c;
+}
+
+html[data-theme="ink"] .payslip-head {
+  border-bottom-color: #5eead4;
+}
+
+html[data-theme="ink"] .payslip-head p {
+  color: #a8c1c0;
+}
+
+html[data-theme="ink"] .netpay {
+  background: #f04488;
+}
+
+html[data-theme="ink"] .signs div {
+  border-top-color: #a8c1c0;
+  color: #a8c1c0;
+}
+
+html[data-theme="ink"] .login-box {
+  background: rgba(17, 28, 44, .96);
+  border-color: #3a526a;
+  color: #e6f4f1;
+}
+
+html[data-theme="ink"] .login-box .muted {
+  color: #a8c1c0;
+}
+
+html[data-theme="butter"] body {
+  background: #fff7df;
+  color: #3e2840;
+}
+
+html[data-theme="butter"] .topbar {
+  background: #53264f;
+}
+
+html[data-theme="butter"] .topbar nav a {
+  color: #f8e9f3;
+}
+
+html[data-theme="butter"] .topbar nav a.active,
+html[data-theme="butter"] .topbar nav a:hover {
+  background: #83d34b;
+  color: #263d20;
+}
+
+html[data-theme="butter"] .topbar .user,
+html[data-theme="butter"] .topbar .user a,
+html[data-theme="butter"] .theme-picker {
+  color: #f8e9f3;
+}
+
+html[data-theme="butter"] .panel,
+html[data-theme="butter"] .card,
+html[data-theme="butter"] table {
+  background: #fffdf6;
+  color: #3e2840;
+}
+
+html[data-theme="butter"] .card {
+  border-left-color: #83d34b;
+}
+
+html[data-theme="butter"] .card.green {
+  border-left-color: #53264f;
+}
+
+html[data-theme="butter"] .card span,
+html[data-theme="butter"] .muted {
+  color: #756477;
+}
+
+html[data-theme="butter"] th {
+  background: #f4e9cf;
+  color: #53264f;
+}
+
+html[data-theme="butter"] td {
+  border-color: #eadfc7;
+}
+
+html[data-theme="butter"] tr.total td {
+  background: #f8f0df;
+}
+
+html[data-theme="butter"] a {
+  color: #672e62;
+}
+
+html[data-theme="butter"] .btn {
+  background: #fffdf6;
+  border-color: #d6c5d3;
+  color: #53264f;
+}
+
+html[data-theme="butter"] .btn.primary {
+  background: #53264f;
+  border-color: #53264f;
+  color: #fffdf6;
+}
+
+html[data-theme="butter"] .btn.success {
+  background: #83d34b;
+  border-color: #83d34b;
+  color: #263d20;
+}
+
+html[data-theme="butter"] .btn.danger {
+  background: #fff4ed;
+  border-color: #e8a18e;
+  color: #9b3d3a;
+}
+
+html[data-theme="butter"] input,
+html[data-theme="butter"] select {
+  background: #fffdf6;
+  border-color: #d8c9d4;
+  color: #3e2840;
+}
+
+html[data-theme="butter"] .theme-picker select {
+  background: rgba(255,255,255,.16);
+  color: #fffdf6;
+  border-color: rgba(255,255,255,.4);
+}
+
+html[data-theme="butter"] .theme-picker select option {
+  background: #fffdf6;
+  color: #3e2840;
+}
+
+html[data-theme="butter"] .badge.active,
+html[data-theme="butter"] .badge.finalized {
+  background: #e9f8d9;
+  color: #356322;
+}
+
+html[data-theme="butter"] .badge.draft {
+  background: #f3e5f1;
+  color: #6a3565;
+}
+
+html[data-theme="butter"] .badge.inactive {
+  background: #eee8e8;
+  color: #625962;
+}
+
+html[data-theme="butter"] .payslip-page {
+  background: #fff7df;
+}
+
+html[data-theme="butter"] .payslip {
+  background: #fffdf6;
+  color: #3e2840;
+}
+
+html[data-theme="butter"] .payslip table.info th,
+html[data-theme="butter"] .payslip table {
+  border-color: #eadfc7;
+}
+
+html[data-theme="butter"] .payslip-head {
+  border-bottom-color: #83d34b;
+}
+
+html[data-theme="butter"] .payslip-head p {
+  color: #756477;
+}
+
+html[data-theme="butter"] .netpay {
+  background: #53264f;
+}
+
+html[data-theme="butter"] .signs div {
+  border-top-color: #756477;
+  color: #756477;
+}
+
+html[data-theme="butter"] body.login-page {
+  background-color: #53264f;
+  background-image:
+    linear-gradient(115deg, rgba(83, 38, 79, .58), rgba(131, 211, 75, .24)),
+    url("payroll-background.svg");
+}
+
+html[data-theme="butter"] .login-box {
+  background: rgba(255, 253, 246, .96);
+  border-color: rgba(83, 38, 79, .25);
+  color: #3e2840;
+}
+
+html[data-theme="butter"] .login-box .muted {
+  color: #756477;
+}
+
+html[data-theme="fog"] body {
+  background: #edf2f2;
+  color: #203b3d;
+}
+
+html[data-theme="fog"] .topbar {
+  background: #0d4f55;
+}
+
+html[data-theme="fog"] .topbar nav a {
+  color: #d3e8e7;
+}
+
+html[data-theme="fog"] .topbar nav a.active,
+html[data-theme="fog"] .topbar nav a:hover {
+  background: #f27b70;
+  color: #fff;
+}
+
+html[data-theme="fog"] .topbar .user,
+html[data-theme="fog"] .topbar .user a,
+html[data-theme="fog"] .theme-picker {
+  color: #c2e9e5;
+}
+
+html[data-theme="fog"] .panel,
+html[data-theme="fog"] .card,
+html[data-theme="fog"] table {
+  background: #f9fbfa;
+  color: #203b3d;
+}
+
+html[data-theme="fog"] .card {
+  border-left-color: #16858a;
+}
+
+html[data-theme="fog"] .card.green {
+  border-left-color: #f27b70;
+}
+
+html[data-theme="fog"] .card span,
+html[data-theme="fog"] .muted {
+  color: #607679;
+}
+
+html[data-theme="fog"] th {
+  background: #dce8e7;
+  color: #0d555a;
+}
+
+html[data-theme="fog"] td {
+  border-color: #d5e0df;
+}
+
+html[data-theme="fog"] tr.total td {
+  background: #e9f0ef;
+}
+
+html[data-theme="fog"] a {
+  color: #08747a;
+}
+
+html[data-theme="fog"] .btn {
+  background: #f9fbfa;
+  border-color: #b8cdcc;
+  color: #164b4f;
+}
+
+html[data-theme="fog"] .btn.primary {
+  background: #f27b70;
+  border-color: #f27b70;
+  color: #fff;
+}
+
+html[data-theme="fog"] .btn.success {
+  background: #16858a;
+  border-color: #16858a;
+  color: #fff;
+}
+
+html[data-theme="fog"] .btn.danger {
+  background: #fff4f1;
+  border-color: #e8a39b;
+  color: #a64b45;
+}
+
+html[data-theme="fog"] input,
+html[data-theme="fog"] select {
+  background: #f9fbfa;
+  border-color: #b8cdcc;
+  color: #203b3d;
+}
+
+html[data-theme="fog"] .theme-picker select {
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  border-color: rgba(255,255,255,.4);
+}
+
+html[data-theme="fog"] .theme-picker select option {
+  background: #f9fbfa;
+  color: #203b3d;
+}
+
+html[data-theme="fog"] .badge.active,
+html[data-theme="fog"] .badge.finalized {
+  background: #d9f0eb;
+  color: #166453;
+}
+
+html[data-theme="fog"] .badge.draft {
+  background: #ffebe8;
+  color: #a64b45;
+}
+
+html[data-theme="fog"] .badge.inactive {
+  background: #e3e8e8;
+  color: #526467;
+}
+
+html[data-theme="fog"] .payslip-page {
+  background: #edf2f2;
+}
+
+html[data-theme="fog"] .payslip {
+  background: #f9fbfa;
+  color: #203b3d;
+}
+
+html[data-theme="fog"] .payslip table.info th,
+html[data-theme="fog"] .payslip table {
+  border-color: #d5e0df;
+}
+
+html[data-theme="fog"] .payslip-head {
+  border-bottom-color: #16858a;
+}
+
+html[data-theme="fog"] .payslip-head p {
+  color: #607679;
+}
+
+html[data-theme="fog"] .netpay {
+  background: #0d4f55;
+}
+
+html[data-theme="fog"] .signs div {
+  border-top-color: #607679;
+  color: #607679;
+}
+
+html[data-theme="fog"] body.login-page {
+  background-color: #0d4f55;
+  background-image:
+    linear-gradient(115deg, rgba(13, 79, 85, .58), rgba(242, 123, 112, .24)),
+    url("payroll-background.svg");
+}
+
+html[data-theme="fog"] .login-box {
+  background: rgba(249, 251, 250, .96);
+  border-color: rgba(13, 79, 85, .25);
+  color: #203b3d;
+}
+
+html[data-theme="fog"] .login-box .muted {
+  color: #607679;
+}
+
+@media (max-width: 800px) {
+  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+  .topbar nav { order: 3; width: 100%; overflow-x: auto; }
+  .theme-picker { margin-left: auto; }
+}
+
+html[data-theme] body.login-page {
+  min-height: 100vh;
+  padding: 24px;
+  background-color: #0f3d5e;
+  background-image:
+    linear-gradient(115deg, rgba(7, 24, 43, .86), rgba(15, 61, 94, .64)),
+    url("payroll-background.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.login-box {
+  border: 1px solid rgba(255,255,255,.55);
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(8px);
+}
+
+
+.tilt-target {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --tilt-lift: 0px;
+  transition: transform 240ms ease, box-shadow 180ms ease;
+}
+
+.tilt-target.is-tilting {
+  transform: perspective(1400px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
+    translateY(var(--tilt-lift)) translateY(var(--reveal-y, 0px));
+  transform-style: preserve-3d;
+  will-change: transform;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, .16);
+}
+
+.reveal-target {
+  transform: translateY(var(--reveal-y, 0px));
+  transition: transform 240ms ease, opacity 500ms ease;
+}
+
+.effects-ready .reveal-target {
+  --reveal-y: 24px;
+  opacity: 0;
+}
+
+.effects-ready .reveal-target.is-visible {
+  --reveal-y: 0px;
+  opacity: 1;
+}
+
+.magnetic-btn {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.magnetic-btn.is-magnetic {
+  transform: translate(var(--mag-x), var(--mag-y));
+}
+
+.magnetic-btn:hover {
+  box-shadow: 0 7px 16px rgba(15, 23, 42, .18);
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .tilt-target,
+  .magnetic-btn {
+    transition: none;
+  }
+}
+
+@media print {
+  .tilt-target,
+  .magnetic-btn,
+  .effects-ready .reveal-target {
+    transform: none !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+    transition: none !important;
+  }
+}
